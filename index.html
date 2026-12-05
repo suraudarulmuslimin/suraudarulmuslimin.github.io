@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surau Darul Muslimin · Kapar, Klang</title>
+<meta name="description" content="Laman rasmi Surau Darul Muslimin, Jalan Kopi Off Jalan Jambu, Kapar, Selangor. Waktu solat, jadual kuliah, program dan sumbangan.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0b2e22; --green-800:#0f3d2e; --green-700:#145a41; --green-500:#1f8a5f;
+  --gold:#e8b931; --gold-soft:#f6e3a6; --cream:#faf7ef; --ink:#1c2420; --muted:#5d6b64;
+  --radius:18px; --shadow:0 10px 30px rgba(11,46,34,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:88px 0;scroll-margin-top:70px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green-500);margin-bottom:10px}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;font-weight:800;color:var(--green-900);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;font-size:.95rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--green-900);box-shadow:0 6px 18px rgba(232,185,49,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-green{background:var(--green-700);color:#fff}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.links{display:flex;gap:4px;list-style:none}
+.links a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:999px;opacity:.9}
+.links a:hover{background:rgba(255,255,255,.14);opacity:1}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:120px 0 80px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,46,34,.55) 0%,rgba(11,46,34,.45) 50%,rgba(11,46,34,.92) 100%)}
+.hero .salam{font-family:'Amiri',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--gold-soft)}
+.hero .logo{width:120px;margin:18px auto;background:#fff;border-radius:50%;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:18px auto 30px;max-width:560px;opacity:.9;font-size:1.08rem}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* PRAYER BAR */
+.prayer{margin-top:-70px;position:relative;z-index:5;padding:0}
+.prayer-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center}
+.prayer-head small{color:var(--muted);font-size:.8rem}
+.prayer-head strong{display:block;font-size:1.05rem;color:var(--green-900)}
+.next{margin-top:6px;font-size:.85rem;color:var(--green-700);font-weight:700}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.t{text-align:center;padding:12px 6px;border-radius:12px;background:var(--cream)}
+.t span{display:block;font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.t b{font-size:1.15rem;color:var(--green-900)}
+.t.now{background:var(--green-700)}
+.t.now span,.t.now b{color:#fff}
+
+/* QUICK MENU */
+.grid-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.mcard{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow);text-decoration:none;color:#fff;display:flex;align-items:flex-end}
+.mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,46,34,.9))}
+.mcard:hover img{transform:scale(1.06)}
+.mcard div{position:relative;z-index:1;padding:20px}
+.mcard h3{font-size:1.2rem;font-weight:800}
+.mcard p{font-size:.85rem;opacity:.85}
+
+/* PEMBANGUNAN */
+.dev{background:var(--green-900);color:#fff;position:relative;overflow:hidden}
+.dev h2{color:#fff}
+.dev .lead{color:rgba(255,255,255,.75)}
+.dev .eyebrow{color:var(--gold)}
+.dev-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.dev img{border-radius:var(--radius);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fund{margin-top:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+.fund-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.fund-top .amt{font-size:2.2rem;font-weight:800;color:var(--gold);line-height:1}
+.fund-top small{color:rgba(255,255,255,.65)}
+.bar{height:14px;background:rgba(255,255,255,.12);border-radius:99px;margin:16px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd966);border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.fund-meta{display:flex;justify-content:space-between;font-size:.85rem;color:rgba(255,255,255,.7)}
+
+/* KULIAH */
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
+.zoom{cursor:zoom-in;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;padding:10px}
+.zoom img{border-radius:10px}
+.legend{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.legend div{display:flex;gap:12px;align-items:center;background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}
+
+/* PROGRAM */
+.programs{background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 40px}
+.chips span{padding:9px 18px;border-radius:999px;background:var(--cream);border:1px solid #e6e0cf;font-weight:600;font-size:.9rem;color:var(--green-800)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{background:var(--cream);border-radius:var(--radius);padding:28px;border-top:4px solid var(--gold);display:flex;flex-direction:column}
+.pcard .ic{font-size:2rem}
+.pcard h3{margin:10px 0 8px;color:var(--green-900);font-size:1.15rem}
+.pcard p{color:var(--muted);font-size:.93rem;flex:1}
+.pcard .date{margin-top:14px;font-size:.8rem;font-weight:700;color:var(--green-500)}
+
+/* RAMADHAN */
+.ram-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:center}
+.price{display:flex;gap:16px;margin:22px 0}
+.price div{flex:1;background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.price b{display:block;font-size:1.7rem;color:var(--green-700)}
+.price small{color:var(--muted)}
+
+/* TAKWIM */
+.takwim{position:relative;color:#fff;background:url(assets/takwim.jpg) center/cover;padding:110px 0}
+.takwim::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,46,34,.95) 0%,rgba(11,46,34,.6) 60%,rgba(11,46,34,.2))}
+.takwim .wrap{position:relative}
+.takwim h2{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem)}
+.takwim p{max-width:440px;opacity:.85;margin-bottom:26px}
+
+/* AHLI */
+.plans{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:22px;margin-top:40px}
+.plan{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);text-align:center}
+.plan.feature{background:var(--green-800);color:#fff}
+.plan .rm{font-size:3rem;font-weight:800;color:var(--green-700);line-height:1;margin:10px 0}
+.plan.feature .rm{color:var(--gold)}
+.plan ul{list-style:none;text-align:left;margin-top:8px}
+.plan li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.12);font-size:.93rem}
+.plan li:last-child{border:0}
+
+/* HUBUNGI */
+.contact{background:var(--green-900);color:#fff}
+.contact h2{color:#fff}
+.contact .eyebrow{color:var(--gold)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.people{display:flex;flex-direction:column;gap:12px}
+.person{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
+.person small{display:block;color:rgba(255,255,255,.6);font-size:.8rem}
+.wa{background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.addr{margin-top:20px;color:rgba(255,255,255,.8)}
+.map{border-radius:var(--radius);overflow:hidden;min-height:320px;border:0;width:100%;height:100%}
+footer{background:#071f17;color:rgba(255,255,255,.6);padding:28px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:30px;opacity:.85}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;padding:20px;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-height:92vh;border-radius:8px}
+
+/* reveal */
+.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.anim .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .links{position:fixed;top:70px;left:0;right:0;flex-direction:column;background:var(--green-900);padding:12px 4%;display:none}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  .prayer-card,.dev-grid,.split,.ram-grid,.c-grid{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .grid-menu,.pgrid,.plans{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#utama" class="brand"><img src="assets/logo.png" alt="Logo Surau Darul Muslimin">SDM</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="#utama">Utama</a></li>
+      <li><a href="#pembangunan">Pembangunan</a></li>
+      <li><a href="#kuliah">Jadual Kuliah</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#ramadhan">Ramadhan</a></li>
+      <li><a href="#ahli">Ahli Kariah</a></li>
+      <li><a href="#hubungi">Hubungi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="utama">
+  <video autoplay muted loop playsinline poster="assets/kubah.jpg">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <div class="salam">أهلاً وسهلاً · Ahlan Wasahlan</div>
+    <img class="logo" src="assets/logo.png" alt="">
+    <h1>Surau <span>Darul</span><br>Muslimin</h1>
+    <p>Pusat ibadah, ilmu dan ukhuwah jemaah kariah Jalan Jambu, Kapar.</p>
+    <div class="cta">
+      <a href="#kuliah" class="btn btn-gold">Jadual Kuliah</a>
+      <a href="#pembangunan" class="btn btn-ghost">Sumbang Pembangunan</a>
+    </div>
+  </div>
+</header>
+
+<section class="prayer">
+  <div class="wrap">
+    <div class="prayer-card rv">
+      <div class="prayer-head">
+        <small>Waktu Solat Hari Ini · Klang (SGR03)</small>
+        <strong id="today">—</strong>
+        <div class="next" id="next">Memuatkan…</div>
+      </div>
+      <div class="times" id="times">
+        <div class="t"><span>Subuh</span><b>--:--</b></div>
+        <div class="t"><span>Syuruk</span><b>--:--</b></div>
+        <div class="t"><span>Zohor</span><b>--:--</b></div>
+        <div class="t"><span>Asar</span><b>--:--</b></div>
+        <div class="t"><span>Maghrib</span><b>--:--</b></div>
+        <div class="t"><span>Isyak</span><b>--:--</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="eyebrow">Menu Utama</span>
+    <h2>Apa yang ada di surau kita</h2>
+    <div class="grid-menu">
+      <a class="mcard rv" href="#ramadhan"><img src="assets/ramadhan.jpg" alt=""><div><h3>Tabung Ihya' Ramadhan</h3><p>Taja iftar &amp; moreh</p></div></a>
+      <a class="mcard rv" href="#kuliah"><img src="assets/jadual-kuliah.jpg" alt=""><div><h3>Jadual Kuliah</h3><p>Majlis ilmu setiap minggu</p></div></a>
+      <a class="mcard rv" href="#pembangunan"><img src="assets/pembangunan.jpg" alt=""><div><h3>Pembangunan</h3><p>Amal jariah berpanjangan</p></div></a>
+      <a class="mcard rv" href="#program"><img src="assets/tadarus.jpg" alt=""><div><h3>Program 2026</h3><p>Khatam, kursus &amp; gotong-royong</p></div></a>
+      <a class="mcard rv" href="#takwim"><img src="assets/takwim.jpg" alt=""><div><h3>Takwim Solat</h3><p>2027M / 1448H–1449H</p></div></a>
+      <a class="mcard rv" href="#ahli"><img src="assets/kubah.jpg" alt=""><div><h3>Ahli Kariah</h3><p>Daftar mulai RM30</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="dev" id="pembangunan">
+  <div class="wrap dev-grid">
+    <div class="rv">
+      <span class="eyebrow">Projek Pembangunan</span>
+      <h2>Bersama membina kemudahan untuk jemaah</h2>
+      <p class="lead">Hasil perbincangan bersama, satu usaha pembangunan telah dirancang bagi meningkatkan kemudahan dan keselesaan para jemaah Surau Darul Muslimin. Ia bukan sekadar kemudahan fizikal, malah pelaburan amal jariah yang membawa manfaat berpanjangan kepada seluruh komuniti.</p>
+      <div class="fund">
+        <div class="fund-top">
+          <div><small>Jumlah sumbangan</small><div class="amt">RM 5,000</div></div>
+          <small>Setakat 16/11/2026</small>
+        </div>
+        <div class="bar"><i id="bar" data-pct="8.9"></i></div>
+        <div class="fund-meta"><span>8.9% tercapai</span><span>Sasaran RM 56,000</span></div>
+      </div>
+      <p style="margin-top:22px"><a href="#hubungi" class="btn btn-gold">Saya mahu menyumbang</a></p>
+    </div>
+    <img class="rv" src="assets/pembangunan.jpg" alt="Lakaran 3D bumbung pembangunan surau">
+  </div>
+</section>
+
+<section id="kuliah">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">Majlis Ilmu</span>
+      <h2>Jadual Kuliah</h2>
+      <p class="lead">Kuliah Maghrib, Subuh dan Dhuha bersama asatizah jemputan. Tekan pada jadual untuk lihat lebih besar.</p>
+      <div class="legend">
+        <div><i style="background:#f6d98b"></i><span><b>Isnin</b> · Kuliah Maghrib, Yassin &amp; Tahlil</span></div>
+        <div><i style="background:#9fb9e6"></i><span><b>Selasa</b> · Kuliah Subuh</span></div>
+        <div><i style="background:#9fd39a"></i><span><b>Rabu</b> · Kuliah Subuh &amp; Dhuha</span></div>
+      </div>
+    </div>
+    <div class="zoom rv" onclick="openLb('assets/jadual-kuliah.jpg')"><img src="assets/jadual-kuliah.jpg" alt="Jadual Majlis Ilmu"></div>
+  </div>
+</section>
+
+<section class="programs" id="program">
+  <div class="wrap">
+    <span class="eyebrow">Program 2026</span>
+    <h2>Aktiviti sepanjang tahun</h2>
+    <div class="chips">
+      <span>📖 Khatam Al-Quran</span><span>🏆 Anugerah Kecemerlangan</span><span>🧹 Gotong-Royong</span>
+      <span>🐄 Raya Korban</span><span>🕌 Smart Solat</span><span>🤲 Pengurusan Jenazah</span>
+    </div>
+    <div class="pgrid">
+      <article class="pcard rv">
+        <div class="ic">📖</div>
+        <h3>Majlis Khatam Al-Quran</h3>
+        <p>Selesai Majlis Khatam Al-Quran dan Penyerahan Sumbangan kepada anak-anak yatim, peserta tadarus dan AJK surau. Terima kasih kepada semua penyumbang.</p>
+        <div class="date">2026 · Surau Darul Muslimin</div>
+      </article>
+      <article class="pcard rv">
+        <div class="ic">🧹</div>
+        <h3>Gotong-Royong</h3>
+        <p>Dengan izin Allah, 90% kerja yang dirancang berjaya diselesaikan. Jazakumullahu khairan kepada yang hadir dan para penginfak makanan, minuman serta buah rambutan!</p>
+        <div class="date">Baki 10% untuk kemasan akhir</div>
+      </article>
+      <article class="pcard rv">
+        <div class="ic">🤲</div>
+        <h3>Kursus Pengurusan Jenazah</h3>
+        <p>Terima kasih kepada semua yang hadir dan memberi komitmen. Semoga ilmu fardu kifayah ini bermanfaat dan dapat diamalkan.</p>
+        <div class="date">14 Disember 2025</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ramadhan">
+  <div class="wrap ram-grid">
+    <div class="zoom rv" onclick="openLb('assets/ramadhan.jpg')"><img src="assets/ramadhan.jpg" alt="Poster Tabung Ihya Ramadhan dengan QR DuitNow"></div>
+    <div class="rv">
+      <span class="eyebrow">Ramadhan</span>
+      <h2>Tabung Ihya' Ramadhan</h2>
+      <p class="lead">Mari bersama mengimarahkan program iftar dan moreh. Sumbangan boleh disalurkan terus melalui DuitNow QR pada poster.</p>
+      <div class="price">
+        <div><b>RM50</b><small>setiap slot</small></div>
+        <div><b>RM600</b><small>sehari / 12 slot</small></div>
+      </div>
+      <p class="lead" style="font-size:.95rem">Anggaran kutipan <b>348 slot</b> untuk perbelanjaan berbuka puasa dan moreh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="takwim" id="takwim">
+  <div class="wrap rv">
+    <span class="eyebrow" style="color:var(--gold)">Daerah Klang</span>
+    <h2>Takwim Solat 2027</h2>
+    <p>Takwim waktu solat 2027M / 1448H–1449H untuk Daerah Klang, berdasarkan Jabatan Mufti Negeri Selangor.</p>
+    <!-- TODO: tukar href ke fail PDF takwim (cth: assets/takwim-2027.pdf) -->
+    <a href="#" class="btn btn-gold" id="takwimBtn">⬇ Muat Turun Takwim</a>
+  </div>
+</section>
+
+<section id="ahli">
+  <div class="wrap">
+    <span class="eyebrow">Keahlian</span>
+    <h2>Pendaftaran Ahli Kariah</h2>
+    <p class="lead">Sertai jemaah kariah Surau Darul Muslimin dan nikmati perlindungan khairat serta kemudahan surau.</p>
+    <div class="plans">
+      <div class="plan rv"><small>Yuran</small><div class="rm">RM30</div><b>Pendaftaran</b><p style="color:var(--muted);font-size:.9rem;margin-top:6px">Sekali bayar semasa mendaftar</p></div>
+      <div class="plan feature rv"><small>Yuran</small><div class="rm">RM60</div><b>Tahunan</b><p style="opacity:.75;font-size:.9rem;margin-top:6px">Diperbaharui setiap tahun</p></div>
+      <div class="plan rv">
+        <b>Pecahan yuran tahunan</b>
+        <ul>
+          <li><span>Pengurusan Jenazah</span><b>RM45</b></li>
+          <li><span>Pengimarahan Surau</span><b>RM10</b></li>
+          <li><span>Pinggan Mangkuk Majlis Keraian</span><b>RM5</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="hubungi">
+  <div class="wrap">
+    <span class="eyebrow">Hubungi Kami</span>
+    <h2>Kami sedia membantu</h2>
+    <div class="c-grid">
+      <div>
+        <div class="people">
+          <div class="person"><div>En. Hafiz Marpul<small>012-270 1191</small></div><a class="wa" href="https://wa.me/60122701191" target="_blank" rel="noopener">WhatsApp</a></div>
+          <div class="person"><div>Haji Raja Azmel Raja Maarof<small>017-679 3887</small></div><a class="wa" href="https://wa.me/60176793887" target="_blank" rel="noopener">WhatsApp</a></div>
+          <div class="person"><div>Haji Razikin Kosnan<small>018-666 3955</small></div><a class="wa" href="https://wa.me/60186663955" target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
+        <p class="addr">📍 Lot 3708, Jalan Kopi, Off Jalan Jambu,<br>42200 Kapar, Selangor</p>
+        <p style="margin-top:18px"><a class="btn btn-ghost" href="https://www.tiktok.com/@suraudarulmuslimin" target="_blank" rel="noopener">♪ Ikuti TikTok @suraudarulmuslimin</a></p>
+      </div>
+      <iframe class="map" loading="lazy" title="Peta lokasi surau" src="https://maps.google.com/maps?q=Surau%20Darul%20Muslimin%20Jalan%20Jambu%20Kapar&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Surau Darul Muslimin · Kapar, Selangor</span>
+    <img src="assets/jakim.png" alt="Selangor · Jabatan Mufti Negeri Selangor">
+  </div>
+</footer>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+function openLb(src){lbImg.src=src;lb.classList.add('open')}
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+// reveal on scroll + progress bar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.documentElement.classList.add('anim');
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500); // fail-safe
+const bar=document.getElementById('bar');
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){bar.style.width=bar.dataset.pct+'%';o.disconnect()}}).observe(bar);
+
+// Waktu solat (zon SGR03 – Klang & Kuala Langat) dari api.waktusolat.app (data JAKIM)
+(async()=>{
+  const now=new Date();
+  document.getElementById('today').textContent=now.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try{
+    const r=await fetch('https://api.waktusolat.app/v2/solat/SGR03');
+    const d=await r.json();
+    const p=d.prayers.find(x=>x.day===now.getDate());
+    const keys=[['fajr','Subuh'],['syuruk','Syuruk'],['dhuhr','Zohor'],['asr','Asar'],['maghrib','Maghrib'],['isha','Isyak']];
+    const fmt=s=>new Date(s*1000).toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit',hour12:false});
+    const t=Date.now()/1000;
+    let cur=-1;keys.forEach(([k],i)=>{if(t>=p[k])cur=i});
+    document.getElementById('times').innerHTML=keys.map(([k,n],i)=>`<div class="t${i===cur&&k!=='syuruk'?' now':''}"><span>${n}</span><b>${fmt(p[k])}</b></div>`).join('');
+    const nx=keys.find(([k])=>p[k]>t&&k!=='syuruk');
+    document.getElementById('next').textContent=nx?`Seterusnya: ${nx[1]} pada ${fmt(p[nx[0]])}`:`Hijri ${p.hijri}`;
+  }catch(e){document.getElementById('next').textContent='Waktu solat tidak dapat dimuatkan.'}
+})();
+</script>
+</body>
+</html>
