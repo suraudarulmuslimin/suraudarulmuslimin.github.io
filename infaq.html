@@ -101,6 +101,10 @@ input:focus{outline:none;border-color:var(--green-500);background:#fff}
 .done .box{margin:18px auto;max-width:360px;background:var(--cream);border-radius:14px;padding:16px;text-align:left;font-size:.92rem}
 .done .box div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .hp{position:absolute;left:-9999px}
+.wa-note{max-width:420px;margin:0 auto 18px;font-size:.92rem}
+.done-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.35);text-decoration:none}
+.btn-line{background:transparent;color:var(--green-800);box-shadow:none;border:2px solid var(--line)}
 .skeleton{height:70px;border-radius:14px;background:linear-gradient(90deg,#f1ecdd,#f8f4ea,#f1ecdd);background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
 footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px}
@@ -186,7 +190,11 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
     <h2>Jazakallahu khairan!</h2>
     <p>Pendaftaran anda telah diterima. Pengesahan akan dibuat selepas bayaran diterima.</p>
     <div class="box" id="doneBox"></div>
-    <button class="btn" type="button" onclick="location.reload()">Daftar tajaan lain</button>
+    <p class="wa-note">Sila hubungi pihak surau melalui WhatsApp untuk pengesahan dan hantar resit bayaran (jika bayar melalui QR).</p>
+    <div class="done-btns">
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp Surau</a>
+      <button class="btn btn-line" type="button" onclick="location.reload()">Daftar tajaan lain</button>
+    </div>
   </div>
 </main>
 
@@ -195,6 +203,8 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
 <script>
 /* Tampal "Web app URL" daripada Apps Script di sini. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx-ZVhswQM7gUrRVk47kinQtwb5hc3imLQ_eq668lHYa0I_BflmD_BFWMEK05C6DZNlFw/exec';
+/* Nombor WhatsApp surau untuk pengesahan (format 60XXXXXXXXX, tanpa + atau -). */
+const WA_NO = '60102341002';
 /* Pautan Google Form sebagai sandaran jika sistem tidak dapat dihubungi. */
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdoZtVLHiMy9qGLB9GpADwwmV6qeAeymkG9B6h9W7WIrQwp9w/viewform';
 
@@ -292,6 +302,15 @@ $('f').onsubmit = async ev => {
       '<div><span>Slot</span><b>' + (d.diperuntukkan ? d.diperuntukkan.split(': ')[1] : data.slot + ' slot') + '</b></div>' +
       '<div><span>Jumlah</span><b>' + rm(d.jumlah) + '</b></div>' +
       '<div><span>Bayaran</span><b>' + data.bayaran + '</b></div>';
+    const slotTxt = d.diperuntukkan ? d.diperuntukkan.split(': ')[1] : data.slot + ' slot';
+    const teks = 'Assalamualaikum. Saya telah mendaftar tajaan iftar & moreh Ramadhan 1448H.\n' +
+      'Nama: ' + (data.nama || 'Hamba Allah') + '\n' +
+      'Tarikh: ' + data.tarikh + '\n' +
+      'Slot: ' + data.slot + ' (' + slotTxt + ')\n' +
+      'Jumlah: ' + rm(d.jumlah) + '\n' +
+      'Bayaran: ' + data.bayaran +
+      (data.bayaran === 'Tunai' ? '' : '\n(Resit bayaran dilampirkan)');
+    $('waBtn').href = 'https://wa.me/' + WA_NO + '?text=' + encodeURIComponent(teks);
     $('done').hidden = false;
     muat();
   } catch (e) {
