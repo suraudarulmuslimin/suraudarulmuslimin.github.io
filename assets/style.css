@@ -97,6 +97,11 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 .pcard h3{margin:10px 0 8px;color:var(--green-900);font-size:1.15rem}
 .pcard p{color:var(--muted);font-size:.93rem;flex:1}
 .pcard .date{margin-top:14px;font-size:.8rem;font-weight:700;color:var(--green-500)}
+.pphoto{margin:-28px -28px 18px;cursor:zoom-in;overflow:hidden;border-radius:calc(var(--radius) - 4px) calc(var(--radius) - 4px) 0 0;aspect-ratio:4/3;background:#e9e4d6}
+.pphoto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pphoto:hover img{transform:scale(1.04)}
+.fb-link{margin-top:12px;font-size:.88rem;font-weight:700;color:#1877f2;text-decoration:none}
+.fb-link:hover{text-decoration:underline}
 
 /* RAMADHAN */
 .ram-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:center}
