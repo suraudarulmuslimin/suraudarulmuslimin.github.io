@@ -18,6 +18,8 @@ h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;font-weight:800;color:v
 .btn-gold{background:var(--gold);color:var(--green-900);box-shadow:0 6px 18px rgba(232,185,49,.35)}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .btn-green{background:var(--green-700);color:#fff}
+.btn-fb{background:#1877f2;color:#fff}
+.btn-lg{font-size:1.1rem;padding:17px 34px}
 
 /* NAV */
 nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
@@ -81,6 +83,7 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 
 /* KULIAH */
 .split{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
+.split.img-first{grid-template-columns:1.3fr 1fr}
 .zoom{cursor:zoom-in;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;padding:10px}
 .zoom img{border-radius:10px}
 .legend{display:flex;flex-direction:column;gap:12px;margin:24px 0}
@@ -97,8 +100,8 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 .pcard h3{margin:10px 0 8px;color:var(--green-900);font-size:1.15rem}
 .pcard p{color:var(--muted);font-size:.93rem;flex:1}
 .pcard .date{margin-top:14px;font-size:.8rem;font-weight:700;color:var(--green-500)}
-.pphoto{margin:-28px -28px 18px;cursor:zoom-in;overflow:hidden;border-radius:calc(var(--radius) - 4px) calc(var(--radius) - 4px) 0 0;aspect-ratio:4/3;background:#e9e4d6}
-.pphoto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pphoto{position:relative;margin:-28px -28px 18px;cursor:zoom-in;overflow:hidden;border-radius:calc(var(--radius) - 4px) calc(var(--radius) - 4px) 0 0;padding-top:75%;background:#e9e4d6}
+.pphoto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transition:transform .5s}
 .pphoto:hover img{transform:scale(1.04)}
 .fb-link{margin-top:12px;font-size:.88rem;font-weight:700;color:#1877f2;text-decoration:none}
 .fb-link:hover{text-decoration:underline}
@@ -184,6 +187,7 @@ footer img{height:30px;opacity:.85}
   .menu-btn{display:block}
   .prayer-card,.dev-grid,.split,.ram-grid,.c-grid,.aduan-card{grid-template-columns:1fr}
   .aduan-card{padding:26px}
+  .split.img-first{grid-template-columns:1fr}
   .times{grid-template-columns:repeat(3,1fr)}
   .grid-menu,.pgrid,.plans{grid-template-columns:1fr}
   section{padding:64px 0}
