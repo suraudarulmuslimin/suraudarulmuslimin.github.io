@@ -161,9 +161,12 @@ footer img{height:30px;opacity:.85}
 .back:hover{color:var(--gold)}
 .back-bottom{text-align:center;padding:40px 0 70px}
 .subpage section:first-of-type{padding-top:64px}
-.aduan-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;background:#fff;border-radius:var(--radius);padding:20px 26px;box-shadow:var(--shadow);border-left:6px solid var(--gold)}
-.aduan-strip b{color:var(--green-900);font-size:1.05rem}
-.aduan-strip span{color:var(--muted);font-size:.92rem;display:block}
+.aduan-strip{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:56px;background:#fff;border-radius:var(--radius);padding:40px 44px;box-shadow:var(--shadow);border-left:8px solid var(--gold);text-decoration:none;transition:transform .2s}
+.aduan-strip:hover{transform:translateY(-3px)}
+.aduan-strip>div{flex:1 1 420px}
+.aduan-strip h2{margin-bottom:10px}
+.aduan-strip .btn{font-size:1.05rem;padding:16px 30px}
+@media (max-width:900px){.aduan-strip{padding:28px 24px}}
 .links a.active{background:rgba(255,255,255,.18)}
 
 /* reveal */
