@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabung Ihya' Ramadhan · Surau Darul Muslimin</title>
+<meta name="description" content="Laman rasmi Surau Darul Muslimin, Jalan Kopi Off Jalan Jambu, Kapar, Selangor. Waktu solat, jadual kuliah, program dan sumbangan.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="subpage">
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Logo Surau Darul Muslimin">SDM</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="index.html">Utama</a></li>
+      <li><a href="pembangunan.html">Pembangunan</a></li>
+      <li><a href="kuliah.html">Jadual Kuliah</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="ramadhan.html" class="active">Ramadhan</a></li>
+      <li><a href="takwim.html">Takwim</a></li>
+      <li><a href="ahli.html">Ahli Kariah</a></li>
+      <li><a href="aduan.html">Aduan</a></li>
+      <li><a href="index.html#hubungi">Hubungi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="index.html#menu">← Kembali ke Menu Utama</a>
+    <h1>Tabung Ihya' Ramadhan</h1>
+    <p>Taja iftar dan moreh untuk jemaah sepanjang Ramadhan.</p>
+  </div>
+</header>
+
+<section id="ramadhan">
+  <div class="wrap ram-grid">
+    <div class="zoom rv" onclick="openLb('assets/ramadhan.jpg')"><img src="assets/ramadhan.jpg" alt="Poster Tabung Ihya Ramadhan, akan datang"></div>
+    <div class="rv">
+      <p class="lead">Mari bersama mengimarahkan program iftar dan moreh. Sumbangan boleh disalurkan terus melalui DuitNow QR pada poster.</p>
+      <div class="price">
+        <div><b>RM50</b><small>setiap slot</small></div>
+        <div><b>RM600</b><small>sehari / 12 slot</small></div>
+      </div>
+      <p class="lead" style="font-size:.95rem">Anggaran kutipan <b>360 slot</b> untuk perbelanjaan berbuka puasa dan moreh.</p>
+      <a href="infaq.html" class="btn btn-green" style="margin-top:18px">Daftar Tajaan Ramadhan →</a>
+    </div>
+  </div>
+</section>
+
+<div class="back-bottom"><a class="btn btn-green" href="index.html#menu">← Kembali ke Menu Utama</a></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Surau Darul Muslimin · Kapar, Selangor</span>
+    <img src="assets/jakim.png" alt="Selangor · Jabatan Mufti Negeri Selangor">
+  </div>
+</footer>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
