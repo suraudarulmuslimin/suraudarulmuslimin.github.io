@@ -47,7 +47,7 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,46,34,.55) 0%,rgba(11,46,34,.45) 50%,rgba(11,46,34,.92) 100%)}
 .hero .salam{font-family:'Amiri',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--gold-soft)}
-.hero .logo{width:120px;margin:18px auto;background:#fff;border-radius:50%;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.hero .logo{width:130px;margin:18px auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;font-weight:800;letter-spacing:-.02em}
 .hero h1 span{color:var(--gold)}
 .hero p{margin:18px auto 30px;max-width:560px;opacity:.9;font-size:1.08rem}
@@ -117,6 +117,15 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 .price b{display:block;font-size:1.7rem;color:var(--green-700)}
 .price small{color:var(--muted)}
 
+/* ADUAN */
+.aduan{background:#fff}
+.aduan-card{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:var(--cream);border-radius:var(--radius);padding:40px;border-left:6px solid var(--gold)}
+.aduan-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.aduan-list li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.aduan-cta{text-align:center}
+.aduan-cta .ic{font-size:3rem}
+.aduan-cta p{color:var(--muted);font-size:.85rem;margin-top:12px}
+
 /* TAKWIM */
 .takwim{position:relative;color:#fff;background:url(assets/takwim.jpg) center/cover;padding:110px 0}
 .takwim::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,46,34,.95) 0%,rgba(11,46,34,.6) 60%,rgba(11,46,34,.2))}
@@ -162,7 +171,8 @@ footer img{height:30px;opacity:.85}
   .links{position:fixed;top:70px;left:0;right:0;flex-direction:column;background:var(--green-900);padding:12px 4%;display:none}
   .links.open{display:flex}
   .menu-btn{display:block}
-  .prayer-card,.dev-grid,.split,.ram-grid,.c-grid{grid-template-columns:1fr}
+  .prayer-card,.dev-grid,.split,.ram-grid,.c-grid,.aduan-card{grid-template-columns:1fr}
+  .aduan-card{padding:26px}
   .times{grid-template-columns:repeat(3,1fr)}
   .grid-menu,.pgrid,.plans{grid-template-columns:1fr}
   section{padding:64px 0}
@@ -182,6 +192,7 @@ footer img{height:30px;opacity:.85}
       <li><a href="#program">Program</a></li>
       <li><a href="#ramadhan">Ramadhan</a></li>
       <li><a href="#ahli">Ahli Kariah</a></li>
+      <li><a href="#aduan">Aduan</a></li>
       <li><a href="#hubungi">Hubungi</a></li>
     </ul>
   </div>
@@ -193,7 +204,7 @@ footer img{height:30px;opacity:.85}
   </video>
   <div class="wrap">
     <div class="salam">أهلاً وسهلاً · Ahlan Wasahlan</div>
-    <img class="logo" src="assets/logo.png" alt="">
+    <img class="logo" src="assets/logo-hero.png" alt="Logo Jamaah Kariah Surau Darul Muslimin">
     <h1>Surau <span>Darul</span><br>Muslimin</h1>
     <p>Pusat ibadah, ilmu dan ukhuwah jemaah kariah Jalan Jambu, Kapar.</p>
     <div class="cta">
@@ -252,9 +263,10 @@ footer img{height:30px;opacity:.85}
         <div class="bar"><i id="bar" data-pct="8.9"></i></div>
         <div class="fund-meta"><span>8.9% tercapai</span><span>Sasaran RM 56,000</span></div>
       </div>
+      <p class="lead" style="margin-top:18px;font-size:.95rem">Nilai wakaf <b style="color:var(--gold)">RM20 bagi setiap 1 kaki persegi</b>. Imbas QR DuitNow pada poster untuk berwakaf.</p>
       <p style="margin-top:22px"><a href="#hubungi" class="btn btn-gold">Saya mahu menyumbang</a></p>
     </div>
-    <img class="rv" src="assets/pembangunan.jpg" alt="Lakaran 3D bumbung pembangunan surau">
+    <div class="rv" style="cursor:zoom-in" onclick="openLb('assets/dana-wakaf.jpg')"><img src="assets/dana-wakaf.jpg" alt="Poster Dana Wakaf Pembangunan Surau Darul Muslimin dengan QR DuitNow"></div>
   </div>
 </section>
 
@@ -308,7 +320,7 @@ footer img{height:30px;opacity:.85}
 
 <section id="ramadhan">
   <div class="wrap ram-grid">
-    <div class="zoom rv" onclick="openLb('assets/ramadhan.jpg')"><img src="assets/ramadhan.jpg" alt="Poster Tabung Ihya Ramadhan dengan QR DuitNow"></div>
+    <div class="zoom rv" onclick="openLb('assets/ramadhan.jpg')"><img src="assets/ramadhan.jpg" alt="Poster Tabung Ihya Ramadhan, akan datang"></div>
     <div class="rv">
       <span class="eyebrow">Ramadhan</span>
       <h2>Tabung Ihya' Ramadhan</h2>
@@ -347,6 +359,29 @@ footer img{height:30px;opacity:.85}
           <li><span>Pengimarahan Surau</span><b>RM10</b></li>
           <li><span>Pinggan Mangkuk Majlis Keraian</span><b>RM5</b></li>
         </ul>
+      </div>
+    </div>
+    <p style="margin-top:30px;text-align:center"><a href="https://docs.google.com/forms/d/e/1FAIpQLSf98igBLDbuc3mNzYIoKe72GR55yp6aw0LufR9hpsopajHgqg/viewform" class="btn btn-green" target="_blank" rel="noopener">Daftar Khairat Sekarang →</a></p>
+  </div>
+</section>
+
+<section class="aduan" id="aduan">
+  <div class="wrap">
+    <div class="aduan-card rv">
+      <div>
+        <span class="eyebrow">Suara Jemaah</span>
+        <h2>Aduan &amp; Cadangan</h2>
+        <p class="lead">Kami sentiasa ingin menambah baik pengurusan dan kemudahan surau. Kongsikan aduan atau cadangan anda kepada pihak pengurusan.</p>
+        <ul class="aduan-list">
+          <li>🛠️ <span>Kerosakan atau kebersihan kemudahan surau</span></li>
+          <li>💡 <span>Cadangan program, kuliah dan aktiviti</span></li>
+          <li>🤝 <span>Maklum balas pengurusan dan perkhidmatan</span></li>
+        </ul>
+      </div>
+      <div class="aduan-cta">
+        <div class="ic">📝</div>
+        <a href="https://docs.google.com/forms/d/1ZirPZHZ50LI54W23VP0nPDHDUhYrq2auEZRQObR3l6A/viewform" class="btn btn-gold" target="_blank" rel="noopener" style="margin-top:12px">Hantar Aduan / Cadangan</a>
+        <p>Setiap maklum balas akan disemak oleh pihak pengurusan surau.</p>
       </div>
     </div>
   </div>
