@@ -6,6 +6,7 @@
 <title>Surau Darul Muslimin · Kapar, Klang</title>
 <meta name="description" content="Laman rasmi Surau Darul Muslimin, Jalan Kopi Off Jalan Jambu, Kapar, Selangor. Waktu solat, jadual kuliah, program dan sumbangan.">
 <link rel="icon" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -188,9 +189,8 @@ footer img{height:30px;opacity:.85}
 </nav>
 
 <header class="hero" id="utama">
-  <video autoplay muted loop playsinline poster="assets/kubah.jpg">
-    <source src="assets/hero.mp4" type="video/mp4">
-  </video>
+  <!-- Video hanya dimuatkan di skrin besar; telefon papar poster sahaja -->
+  <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4"></video>
   <div class="wrap">
     <div class="salam">أهلاً وسهلاً · Ahlan Wasahlan</div>
     <img class="logo" src="assets/logo.png" alt="">
@@ -383,6 +383,14 @@ footer img{height:30px;opacity:.85}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+// Hero video: main hanya di desktop, bukan mod jimat data / kurang gerakan
+(()=>{
+  const v=document.getElementById('heroVid');
+  const c=navigator.connection;
+  const ok=matchMedia('(min-width:901px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(c&&c.saveData);
+  if(!ok)return;
+  v.src=v.dataset.src;v.autoplay=true;v.play().catch(()=>{});
+})();
 function openLb(src){lbImg.src=src;lb.classList.add('open')}
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
