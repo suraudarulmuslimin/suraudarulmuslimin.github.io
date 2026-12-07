@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 2026 · Surau Darul Muslimin</title>
+<meta name="description" content="Laman rasmi Surau Darul Muslimin, Jalan Kopi Off Jalan Jambu, Kapar, Selangor. Waktu solat, jadual kuliah, program dan sumbangan.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="subpage">
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Logo Surau Darul Muslimin">SDM</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="index.html">Utama</a></li>
+      <li><a href="pembangunan.html">Pembangunan</a></li>
+      <li><a href="kuliah.html">Jadual Kuliah</a></li>
+      <li><a href="program.html" class="active">Program</a></li>
+      <li><a href="ramadhan.html">Ramadhan</a></li>
+      <li><a href="takwim.html">Takwim</a></li>
+      <li><a href="ahli.html">Ahli Kariah</a></li>
+      <li><a href="aduan.html">Aduan</a></li>
+      <li><a href="index.html#hubungi">Hubungi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="index.html#menu">← Kembali ke Menu Utama</a>
+    <h1>Program 2026</h1>
+    <p>Aktiviti dan majlis sepanjang tahun di Surau Darul Muslimin.</p>
+  </div>
+</header>
+
+<section class="programs" id="program">
+  <div class="wrap">
+    <div class="chips">
+      <span>📖 Khatam Al-Quran</span><span>🏆 Anugerah Kecemerlangan</span><span>🧹 Gotong-Royong</span>
+      <span>🐄 Raya Korban</span><span>🕌 Smart Solat</span><span>🤲 Pengurusan Jenazah</span>
+    </div>
+    <div class="pgrid">
+      <article class="pcard rv">
+        <div class="ic">📖</div>
+        <h3>Majlis Khatam Al-Quran</h3>
+        <p>Selesai Majlis Khatam Al-Quran dan Penyerahan Sumbangan kepada anak-anak yatim, peserta tadarus dan AJK surau. Terima kasih kepada semua penyumbang.</p>
+        <div class="date">2026 · Surau Darul Muslimin</div>
+      </article>
+      <article class="pcard rv">
+        <div class="ic">🧹</div>
+        <h3>Gotong-Royong</h3>
+        <p>Dengan izin Allah, 90% kerja yang dirancang berjaya diselesaikan. Jazakumullahu khairan kepada yang hadir dan para penginfak makanan, minuman serta buah rambutan!</p>
+        <div class="date">Baki 10% untuk kemasan akhir</div>
+      </article>
+      <article class="pcard rv">
+        <div class="ic">🤲</div>
+        <h3>Kursus Pengurusan Jenazah</h3>
+        <p>Terima kasih kepada semua yang hadir dan memberi komitmen. Semoga ilmu fardu kifayah ini bermanfaat dan dapat diamalkan.</p>
+        <div class="date">14 Disember 2025</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="back-bottom"><a class="btn btn-green" href="index.html#menu">← Kembali ke Menu Utama</a></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Surau Darul Muslimin · Kapar, Selangor</span>
+    <img src="assets/jakim.png" alt="Selangor · Jabatan Mufti Negeri Selangor">
+  </div>
+</footer>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<script src="assets/main.js"></script>
+</body>
+</html>

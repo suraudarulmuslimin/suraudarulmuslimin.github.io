@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projek Pembangunan · Surau Darul Muslimin</title>
+<meta name="description" content="Laman rasmi Surau Darul Muslimin, Jalan Kopi Off Jalan Jambu, Kapar, Selangor. Waktu solat, jadual kuliah, program dan sumbangan.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="subpage">
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Logo Surau Darul Muslimin">SDM</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="index.html">Utama</a></li>
+      <li><a href="pembangunan.html" class="active">Pembangunan</a></li>
+      <li><a href="kuliah.html">Jadual Kuliah</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="ramadhan.html">Ramadhan</a></li>
+      <li><a href="takwim.html">Takwim</a></li>
+      <li><a href="ahli.html">Ahli Kariah</a></li>
+      <li><a href="aduan.html">Aduan</a></li>
+      <li><a href="index.html#hubungi">Hubungi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="index.html#menu">← Kembali ke Menu Utama</a>
+    <h1>Projek Pembangunan</h1>
+    <p>Dana wakaf pembinaan parkir berbumbung, setor baharu dan naik taraf bumbung surau.</p>
+  </div>
+</header>
+
+<section class="dev" id="pembangunan">
+  <div class="wrap dev-grid">
+    <div class="rv">
+      <p class="lead">Hasil perbincangan bersama, satu usaha pembangunan telah dirancang bagi meningkatkan kemudahan dan keselesaan para jemaah Surau Darul Muslimin. Ia bukan sekadar kemudahan fizikal, malah pelaburan amal jariah yang membawa manfaat berpanjangan kepada seluruh komuniti.</p>
+      <div class="fund">
+        <div class="fund-top">
+          <div><small>Jumlah sumbangan</small><div class="amt">RM 5,000</div></div>
+          <small>Setakat 16/11/2026</small>
+        </div>
+        <div class="bar"><i id="bar" data-pct="8.9"></i></div>
+        <div class="fund-meta"><span>8.9% tercapai</span><span>Sasaran RM 56,000</span></div>
+      </div>
+      <p class="lead" style="margin-top:18px;font-size:.95rem">Nilai wakaf <b style="color:var(--gold)">RM20 bagi setiap 1 kaki persegi</b>. Imbas QR DuitNow pada poster untuk berwakaf.</p>
+      <p style="margin-top:22px"><a href="index.html#hubungi" class="btn btn-gold">Saya mahu menyumbang</a></p>
+    </div>
+    <div class="rv" style="cursor:zoom-in" onclick="openLb('assets/dana-wakaf.jpg')"><img src="assets/dana-wakaf.jpg" alt="Poster Dana Wakaf Pembangunan Surau Darul Muslimin dengan QR DuitNow"></div>
+  </div>
+</section>
+
+<div class="back-bottom"><a class="btn btn-green" href="index.html#menu">← Kembali ke Menu Utama</a></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Surau Darul Muslimin · Kapar, Selangor</span>
+    <img src="assets/jakim.png" alt="Selangor · Jabatan Mufti Negeri Selangor">
+  </div>
+</footer>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
