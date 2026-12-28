@@ -114,6 +114,11 @@ nav.scrolled{background:rgba(11,46,34,.92);backdrop-filter:blur(10px);box-shadow
 .price b{display:block;font-size:1.7rem;color:var(--green-700)}
 .price small{color:var(--muted)}
 
+/* SENARAI NAMA INFAQ */
+.nama-list{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:24px}
+.nama-list li{counter-increment:n;display:flex;gap:12px;align-items:baseline;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-weight:700;color:var(--green-900);overflow-wrap:anywhere;min-width:0}
+.nama-list li::before{content:counter(n);color:var(--green-500);font-size:.85rem;flex:none}
+
 /* ADUAN */
 .aduan{background:#fff}
 .aduan-card{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:var(--cream);border-radius:var(--radius);padding:40px;border-left:6px solid var(--gold)}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senarai Nama Infaq Ramadhan · Surau Darul Muslimin</title>
+<meta name="description" content="Senarai nama penyumbang Tabung Ihya' Ramadhan 1448H, Surau Darul Muslimin, Kapar.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="subpage">
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Logo Surau Darul Muslimin">SDM</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links" onclick="this.classList.remove('open')">
+      <li><a href="index.html">Utama</a></li>
+      <li><a href="pembangunan.html">Pembangunan</a></li>
+      <li><a href="kuliah.html">Jadual Kuliah</a></li>
+      <li><a href="program.html">Program</a></li>
+      <li><a href="ramadhan.html" class="active">Ramadhan</a></li>
+      <li><a href="takwim.html">Takwim</a></li>
+      <li><a href="ahli.html">Ahli Kariah</a></li>
+      <li><a href="aduan.html">Aduan</a></li>
+      <li><a href="index.html#hubungi">Hubungi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="ramadhan.html">← Kembali ke Tabung Ihya' Ramadhan</a>
+    <h1>Senarai Nama Infaq Ramadhan</h1>
+    <p>Jazakumullahu khairan kepada semua penyumbang iftar dan moreh Ramadhan 1448H.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="lead" id="ket" role="status">Memuatkan senarai…</p>
+    <ol class="nama-list" id="senarai"></ol>
+    <a href="infaq.html" class="btn btn-gold btn-lg" style="margin-top:30px">Daftar Tajaan Ramadhan →</a>
+  </div>
+</section>
+
+<div class="back-bottom"><a class="btn btn-green" href="index.html#menu">← Kembali ke Menu Utama</a></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Surau Darul Muslimin · Kapar, Selangor</span>
+    <img src="assets/jakim.png" alt="Selangor · Jabatan Mufti Negeri Selangor">
+  </div>
+</footer>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+<script src="assets/main.js"></script>
+<script>
+/* URL web app Apps Script yang sama seperti dalam infaq.html. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbx-ZVhswQM7gUrRVk47kinQtwb5hc3imLQ_eq668lHYa0I_BflmD_BFWMEK05C6DZNlFw/exec';
+
+(async () => {
+  const ket = document.getElementById('ket');
+  try {
+    const r = await fetch(API_URL + '?senarai=1', { cache: 'no-store' });
+    const d = await r.json();
+    if (!d.ok || !Array.isArray(d.nama)) throw new Error();
+    ket.textContent = d.nama.length
+      ? d.nama.length + ' sumbangan yang bayarannya telah disahkan.'
+      : 'Belum ada nama untuk dipaparkan. Nama akan muncul selepas bayaran disahkan oleh pihak surau.';
+    d.nama.forEach(n => {
+      const li = document.createElement('li');
+      li.textContent = n;
+      document.getElementById('senarai').appendChild(li);
+    });
+  } catch (e) {
+    ket.textContent = 'Senarai tidak dapat dimuatkan sekarang. Sila cuba sebentar lagi.';
+  }
+})();
+</script>
+</body>
+</html>
