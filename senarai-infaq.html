@@ -40,10 +40,13 @@
   </div>
 </header>
 
-<section>
+<section class="jadual-sec">
   <div class="wrap">
-    <p class="lead" id="ket" role="status">Memuatkan senarai…</p>
-    <ol class="nama-list" id="senarai"></ol>
+    <p class="lead" id="ket" role="status">Memuatkan jadual…</p>
+    <div class="jadual-legenda"><span><i class="ada"></i>Sudah ditaja</span><span><i></i>Masih kosong</span></div>
+    <div class="jadual-skrol" id="skrol" tabindex="0" role="region" aria-label="Jadual infaq sebulan" hidden>
+      <table class="jadual"><thead id="kepala"></thead><tbody id="badan"></tbody></table>
+    </div>
     <a href="infaq.html" class="btn btn-gold btn-lg" style="margin-top:30px">Daftar Tajaan Ramadhan →</a>
   </div>
 </section>
@@ -63,22 +66,44 @@
 /* URL web app Apps Script yang sama seperti dalam infaq.html. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx-ZVhswQM7gUrRVk47kinQtwb5hc3imLQ_eq668lHYa0I_BflmD_BFWMEK05C6DZNlFw/exec';
 
+const el = (tag, teks, kelas) => {
+  const x = document.createElement(tag);
+  x.textContent = teks;
+  if (kelas) x.className = kelas;
+  return x;
+};
+
 (async () => {
   const ket = document.getElementById('ket');
   try {
-    const r = await fetch(API_URL + '?senarai=1', { cache: 'no-store' });
+    const r = await fetch(API_URL + '?jadual=1', { cache: 'no-store' });
     const d = await r.json();
-    if (!d.ok || !Array.isArray(d.nama)) throw new Error();
-    ket.textContent = d.nama.length
-      ? d.nama.length + ' sumbangan yang bayarannya telah disahkan.'
-      : 'Belum ada nama untuk dipaparkan. Nama akan muncul selepas bayaran disahkan oleh pihak surau.';
-    d.nama.forEach(n => {
-      const li = document.createElement('li');
-      li.textContent = n;
-      document.getElementById('senarai').appendChild(li);
+    if (!d.ok || !Array.isArray(d.jadual)) throw new Error();
+
+    const kepala = document.createElement('tr');
+    kepala.append(el('th', 'Tarikh'));
+    for (let n = 1; n <= d.maks; n++) kepala.append(el('th', 'Slot ' + n));
+    kepala.append(el('th', 'Baki'));
+    kepala.querySelectorAll('th').forEach(th => th.scope = 'col');
+    document.getElementById('kepala').append(kepala);
+
+    let diambil = 0;
+    d.jadual.forEach(h => {
+      const tr = document.createElement('tr');
+      const tarikh = el('th', h.tarikh);
+      tarikh.scope = 'row';
+      tarikh.append(el('small', h.anggaran));
+      tr.append(tarikh);
+      const terisi = h.slot.filter(Boolean).length;
+      diambil += terisi;
+      h.slot.forEach(nama => tr.append(el('td', nama, nama ? 'ada' : '')));
+      tr.append(el('td', h.slot.length - terisi || 'Penuh', 'baki'));
+      document.getElementById('badan').append(tr);
     });
+    ket.textContent = diambil + ' daripada ' + d.jadual.length * d.maks + ' slot sudah ditaja.';
+    document.getElementById('skrol').hidden = false;
   } catch (e) {
-    ket.textContent = 'Senarai tidak dapat dimuatkan sekarang. Sila cuba sebentar lagi.';
+    ket.textContent = 'Jadual tidak dapat dimuatkan sekarang. Sila cuba sebentar lagi.';
   }
 })();
 </script>
