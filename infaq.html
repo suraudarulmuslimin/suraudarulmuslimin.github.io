@@ -101,7 +101,9 @@ input:focus{outline:none;border-color:var(--green-500);background:#fff}
 .done p{color:var(--muted)}
 .done .box{margin:18px auto;max-width:360px;background:var(--cream);border-radius:14px;padding:16px;text-align:left;font-size:.92rem}
 .done .box div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
-.nota{margin-top:8px;font-size:.85rem;color:var(--muted)}
+.setuju{display:flex;align-items:center;gap:10px;cursor:pointer}
+.setuju input{accent-color:var(--green-700);width:20px;height:20px;flex:none}
+.nota{font-size:.85rem;color:var(--muted)}
 .hp{position:absolute;left:-9999px}
 .wa-note{max-width:420px;margin:0 auto 18px;font-size:.92rem}
 .done-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -125,7 +127,7 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
       <div class="arabic">رمضان كريم</div>
       <h1>Tajaan Iftar &amp; Moreh<br>Ramadhan 1448H</h1>
       <p>Pilih tarikh, tentukan bilangan slot dan jadilah sebahagian daripada keberkatan menjamu para jemaah. RM50 setiap slot, 16 slot sehari.</p>
-      <a class="lihat" href="senarai-infaq.html">Lihat senarai nama infaq →</a>
+      <a class="lihat" href="senarai-infaq.html">Lihat jadual infaq →</a>
     </div>
   </div>
 </header>
@@ -163,8 +165,9 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
     <div class="card">
       <div class="step"><span>3</span><h2>Maklumat penyumbang</h2></div>
       <label for="nama">Nama penyumbang <small>(boleh tulis "Hamba Allah")</small></label>
-      <input type="text" id="nama" maxlength="80" autocomplete="name" placeholder="Contoh: Keluarga Ahmad" aria-describedby="namaNota">
-      <p class="nota" id="namaNota">Nama ini akan dipaparkan dalam <a href="senarai-infaq.html" target="_blank">senarai nama infaq</a> di website. Biarkan kosong atau tulis "Hamba Allah" jika tidak mahu nama dipaparkan.</p>
+      <input type="text" id="nama" maxlength="80" autocomplete="name" placeholder="Contoh: Keluarga Ahmad">
+      <label class="setuju"><input type="checkbox" id="papar" aria-describedby="namaNota"> Paparkan nama saya di website</label>
+      <p class="nota" id="namaNota">Jika tidak ditanda, slot anda ditulis "Hamba Allah" dalam <a href="senarai-infaq.html" target="_blank">jadual infaq</a>.</p>
       <label for="tel">No telefon (WhatsApp)</label>
       <input type="tel" id="tel" maxlength="20" autocomplete="tel" placeholder="01X-XXX XXXX" required>
       <input type="text" class="hp" id="laman" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -197,7 +200,7 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
     <p class="wa-note">Sila hubungi pihak surau melalui WhatsApp untuk pengesahan dan hantar resit bayaran (jika bayar melalui QR).</p>
     <div class="done-btns">
       <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp Surau</a>
-      <a class="btn btn-line" href="senarai-infaq.html" style="text-decoration:none">Senarai nama infaq</a>
+      <a class="btn btn-line" href="senarai-infaq.html" style="text-decoration:none">Jadual infaq</a>
       <button class="btn btn-line" type="button" onclick="location.reload()">Daftar tajaan lain</button>
     </div>
   </div>
@@ -289,7 +292,7 @@ $('f').onsubmit = async ev => {
   if (!bayar) return msg('Sila pilih kaedah bayaran.', 'err');
 
   $('go').disabled = true; $('go').textContent = 'Menghantar…';
-  const data = { nama: $('nama').value.trim(), telefon: tel, tarikh: st.pilih.tarikh, slot: st.qty, bayaran: bayar.value, laman: $('laman').value };
+  const data = { nama: $('nama').value.trim(), telefon: tel, tarikh: st.pilih.tarikh, slot: st.qty, bayaran: bayar.value, papar: $('papar').checked, laman: $('laman').value };
   try {
     // Tanpa header Content-Type supaya tiada "preflight" CORS (Apps Script tak sokong).
     const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
