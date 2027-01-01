@@ -228,6 +228,7 @@ footer img{height:30px;opacity:.85}
 .kr-top{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .kr-top em{font-style:normal;color:#7ff0b4}
 .kr-top em::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-right:8px}
+.kr-tajuk{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;line-height:1.2;color:var(--gold);margin-bottom:12px}
 .kr-rm{font-size:clamp(2.6rem,7vw,3.6rem);font-weight:800;line-height:1.2}
 .kr-bar{height:13px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:8px 0 10px}
 .kr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd966);border-radius:99px;transition:width 1.4s}
