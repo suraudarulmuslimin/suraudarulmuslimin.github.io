@@ -67,12 +67,16 @@
   </div>
 </section>
 
+<section class="kad-depan" id="ramadhan">
+  <div class="wrap"><div class="kad-ram" data-kad></div></div>
+</section>
+
 <section id="menu">
   <div class="wrap">
     <span class="eyebrow">Menu Utama</span>
     <h2>Apa yang ada di surau kita</h2>
     <div class="grid-menu">
-      <a class="mcard rv" href="ramadhan.html"><img src="assets/ramadhan.jpg" alt=""><div><h3>Tabung Ihya' Ramadhan</h3><p>Taja iftar &amp; moreh</p></div></a>
+      <a class="mcard mcard-ram rv" href="ramadhan.html"><span class="bulan" aria-hidden="true">🌙</span><div><h3>Tabung Ihya' Ramadhan</h3><p data-kad-mini>Taja iftar &amp; moreh</p></div></a>
       <a class="mcard rv" href="kuliah.html"><img src="assets/jadual-kuliah.jpg" alt=""><div><h3>Jadual Kuliah</h3><p>Majlis ilmu · Disember 2026</p></div></a>
       <a class="mcard rv" href="pembangunan.html"><img src="assets/pembangunan.jpg" alt=""><div><h3>Pembangunan</h3><p>Amal jariah berpanjangan</p></div></a>
       <a class="mcard rv" href="program.html"><img src="assets/tadarus.jpg" alt=""><div><h3>Program 2026</h3><p>Khatam, kursus &amp; gotong-royong</p></div></a>
@@ -119,6 +123,7 @@
 
 <div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
 <script src="assets/main.js"></script>
+<script src="assets/kad-ramadhan.js"></script>
 <script>
 // Waktu solat (zon SGR03 – Klang & Kuala Langat) dari api.waktusolat.app (data JAKIM)
 (async()=>{

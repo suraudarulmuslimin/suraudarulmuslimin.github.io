@@ -220,3 +220,29 @@ footer img{height:30px;opacity:.85}
   .grid-menu,.pgrid,.plans{grid-template-columns:1fr}
   section{padding:64px 0}
 }
+
+/* Kad kutipan dan kiraan detik Ramadhan */
+.kad-ram{background:linear-gradient(150deg,var(--green-700),var(--green-900) 65%);color:#fff;border-radius:26px;padding:30px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.15)}
+.kad-ram [hidden]{display:none!important}
+.kr-top,.kr-sasar,.kr-tarikh{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.kr-top{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.kr-top em{font-style:normal;color:#7ff0b4}
+.kr-top em::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-right:8px}
+.kr-rm{font-size:clamp(2.6rem,7vw,3.6rem);font-weight:800;line-height:1.2}
+.kr-bar{height:13px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:8px 0 10px}
+.kr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd966);border-radius:99px;transition:width 1.4s}
+.kr-sasar{font-size:.92rem;color:rgba(255,255,255,.85)}
+.kr-kira{border:1px solid rgba(232,185,49,.6);background:rgba(232,185,49,.1);border-radius:18px;padding:18px;margin:20px 0 22px}
+.kr-kira p{color:var(--gold);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.92rem;margin-bottom:12px}
+.kr-masa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;text-align:center}
+.kr-masa div{background:rgba(0,0,0,.3);border-radius:12px;padding:10px 2px}
+.kr-masa b{display:block;font-size:1.7rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.kr-masa small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.kr-tarikh{font-size:.92rem}
+.kr-tarikh b{color:var(--gold)}
+.kad-ram .btn{width:100%;justify-content:center}
+.kad-depan{padding-bottom:0}
+.kad-depan .kad-ram{max-width:760px;margin:0 auto}
+.mcard-ram{background:linear-gradient(150deg,var(--green-500),var(--green-900))}
+.mcard-ram .bulan{position:absolute;top:16%;left:0;right:0;padding:0;text-align:center;font-size:4rem;line-height:1}
+@media (max-width:520px){.kad-ram{padding:24px 18px}}
