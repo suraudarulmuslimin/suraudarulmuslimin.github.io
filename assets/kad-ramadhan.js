@@ -9,6 +9,7 @@
 
   kad.forEach(c => {
     c.innerHTML = `
+      <h3 class="kr-tajuk">Ihya Ramadhan 2027</h3>
       <div class="kr-top"><span>Kutipan Sekarang</span><em data-k="live" hidden>Langsung</em></div>
       <div class="kr-rm" data-k="rm">RM–</div>
       <div class="kr-bar"><i></i></div>
