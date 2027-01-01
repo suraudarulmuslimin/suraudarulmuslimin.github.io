@@ -243,6 +243,6 @@ footer img{height:30px;opacity:.85}
 .kad-ram .btn{width:100%;justify-content:center}
 .kad-depan{padding-bottom:0}
 .kad-depan .kad-ram{max-width:760px;margin:0 auto}
-.mcard-ram{background:linear-gradient(150deg,var(--green-500),var(--green-900))}
-.mcard-ram .bulan{position:absolute;top:16%;left:0;right:0;padding:0;text-align:center;font-size:4rem;line-height:1}
+.poster-ram{max-width:960px;margin:0 auto 44px}
+.poster-ram img{display:block;width:100%;height:auto;border-radius:10px}
 @media (max-width:520px){.kad-ram{padding:24px 18px}}
