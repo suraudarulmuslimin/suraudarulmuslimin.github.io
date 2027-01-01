@@ -82,8 +82,16 @@ input:focus{outline:none;border-color:var(--green-500);background:#fff}
 .pay label:has(input:checked){border-color:var(--green-700);background:#eef7f2}
 .qr{display:none;margin-top:16px;text-align:center}
 .qr.show{display:block}
-.qr img{max-width:280px;margin:0 auto;border-radius:12px;box-shadow:var(--shadow)}
+.qr img{width:100%;height:auto;max-width:320px;margin:0 auto;border-radius:12px;box-shadow:var(--shadow)}
 .qr p{font-size:.85rem;color:var(--muted);margin-top:8px}
+.btn-qr{margin:14px 0 4px;text-decoration:none}
+.tunai{display:none;margin-top:16px;padding:18px 20px;border-radius:14px;background:var(--cream);border:2px solid var(--line);font-size:.92rem}
+.tunai.show{display:block}
+.tunai ul{list-style:none;padding:0;margin:10px 0}
+.tunai li{padding:10px 0;border-top:1px solid var(--line)}
+.tunai li span{display:block;font-size:.8rem;color:var(--muted)}
+.tunai li b{display:block}
+.tunai a{color:var(--green-700);font-weight:700;white-space:nowrap}
 
 .summary{background:var(--green-900);color:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .summary p{color:rgba(255,255,255,.75);font-size:.9rem}
@@ -180,8 +188,19 @@ footer{color:var(--muted);text-align:center;font-size:.82rem;padding:24px 0 40px
         <label><input type="radio" name="bayar" value="Tunai"> 💵 Tunai di surau</label>
       </div>
       <div class="qr" id="qr">
-        <img src="assets/ramadhan.jpg" alt="Poster Tabung Ihya Ramadhan dengan QR DuitNow">
-        <p>Imbas QR pada poster. Sila simpan resit untuk pengesahan.</p>
+        <img src="assets/qr-ihya-ramadhan.png" width="557" height="820" alt="QR DuitNow Ihya Ramadhan Surau DM">
+        <p>Imbas QR ini dengan app bank atau e-wallet. Pastikan nama penerima <b>IHYA RAMADHAN SURAU DM</b>.</p>
+        <a class="btn btn-qr" href="assets/qr-ihya-ramadhan.png" download="QR-Ihya-Ramadhan-Surau-Darul-Muslimin.png">⬇ Muat Turun Gambar QR</a>
+        <p>Bayar dengan telefon yang sama? Muat turun gambar QR, kemudian pilih gambar itu dalam app bank. Sila simpan resit untuk pengesahan.</p>
+      </div>
+      <div class="tunai" id="tunai">
+        <p><b>Untuk bayaran tunai, sila hubungi PIC:</b></p>
+        <ul>
+          <li><span>Bendahari</span><b>Mohd Hafiz bin Marpul</b><a href="https://wa.me/60122701191" target="_blank" rel="noopener">WhatsApp 012-270 1191</a></li>
+          <li><span>Penolong Bendahari</span><b>Mohd Fuad bin Affandi</b></li>
+          <li><span>Setiausaha</span><b>Mohd Syauqi Iman bin Mohd Razali</b></li>
+        </ul>
+        <p>Atau WhatsApp Admin Surau: <a href="https://wa.me/601125342314" target="_blank" rel="noopener">011-2534 2314</a></p>
       </div>
     </div>
 
@@ -275,6 +294,7 @@ function kemaskini() {
   $('slotHint').textContent = p ? p.tarikh + ': boleh pilih 1 hingga ' + p.baki + ' slot.' : 'Pilih tarikh dahulu.';
   const bayar = document.querySelector('input[name=bayar]:checked');
   $('qr').classList.toggle('show', !!bayar && bayar.value !== 'Tunai');
+  $('tunai').classList.toggle('show', !!bayar && bayar.value === 'Tunai');
   $('sum').innerHTML = p ? '<b>' + p.tarikh + '</b> · ' + st.qty + ' slot · <b>' + rm(st.qty * st.harga) + '</b>' : 'Pilih tarikh untuk teruskan.';
   $('go').disabled = !p || !p.baki;
 }
